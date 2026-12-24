@@ -1,15 +1,14 @@
 import { useMemo, useRef, useState } from "react";
 import {
-  Activity, ArrowUpRight, Box, CheckCircle2, ChevronDown, CircleHelp,
-  Cpu, FileArchive, FolderOpen, HardDrive, Info, Monitor, MoreHorizontal,
+  Activity, ArrowUpRight, Box, CheckCircle2, CircleHelp,
+  Cpu, FileArchive, HardDrive, Info, Monitor, MoreHorizontal,
   Play, Plus, Power, RotateCcw, Settings2, ShieldCheck, Smartphone,
   UploadCloud, Wifi, X
 } from "lucide-react";
-import { inspectBrowserCapabilities, WebDroidRuntime } from "./engine/runtime";
+import { inspectBrowserCapabilities } from "./engine/runtime";
 import { inspectApk, type ApkInspection } from "./features/apk/apk";
 
 const ENGINE_URL = "https://wasmdroid.dev/";
-const runtime = new WebDroidRuntime();
 
 function App() {
   const [section, setSection] = useState<"overview" | "apps" | "storage" | "settings">("overview");
